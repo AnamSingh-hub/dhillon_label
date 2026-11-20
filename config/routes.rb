@@ -1,9 +1,7 @@
-
 Rails.application.routes.draw do
   devise_for :users
 
   resources :products, only: [:index, :show]
-
   resources :wishlist_items, only: [:index, :create, :destroy]
 
   resource :cart, only: [:show], controller: "cart" do
@@ -11,6 +9,8 @@ Rails.application.routes.draw do
     patch "update/:product_id", action: :update, as: :update
     delete "remove/:product_id", action: :remove, as: :remove
   end
+
+  resource :checkout, only: [:new, :create, :show], controller: "checkout"
 
   get "up" => "rails/health#show", as: :rails_health_check
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
