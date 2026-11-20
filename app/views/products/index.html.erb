@@ -6,6 +6,16 @@
     <p>Discover pieces that define your identity.</p>
   </div>
 
+<div class="product-search">
+  <%= form_with url: products_path, method: :get, local: true do |form| %>
+    <%= form.text_field :search,
+        value: params[:search],
+        placeholder: "SEARCH THE COLLECTION..." %>
+
+    <%= form.submit "SEARCH" %>
+  <% end %>
+</div>
+
   <div class="category-filters">
     <%= link_to "ALL", products_path, class: "category-link" %>
 
