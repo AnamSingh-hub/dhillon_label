@@ -442,3 +442,38 @@ html {
   margin: 40px 0;
   text-align: right;
 }
+
+/* PRODUCT SEARCH */
+
+.product-search {
+  max-width: 600px;
+  margin: 30px auto;
+}
+
+.product-search form {
+  display: flex;
+  gap: 10px;
+}
+
+.product-search input[type="text"] {
+  flex: 1;
+  padding: 14px;
+  border: 1px solid #222;
+  background: #fff;
+  color: #111;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.product-search input[type="submit"] {
+  padding: 14px 25px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #111;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.product-search input[type="submit"]:hover {
+  background: #444;
+}
