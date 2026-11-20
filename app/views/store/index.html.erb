@@ -5,10 +5,11 @@
   <nav>
     <%= link_to "HOME", root_path %>
     <a href="#collections">COLLECTIONS</a>
-    <a href="#featured">SHOP</a>
+    <%= link_to "SHOP", products_path %>
 
     <% if user_signed_in? %>
       <%= link_to "MY ACCOUNT", edit_user_registration_path %>
+      <%= link_to "WISHLIST", wishlist_items_path %>
       <%= button_to "LOG OUT", destroy_user_session_path, method: :delete %>
     <% else %>
       <%= link_to "LOGIN", new_user_session_path %>
@@ -21,12 +22,17 @@
   <section class="hero">
     <div class="hero-content">
       <p class="eyebrow">THE NEW COLLECTION · 2026</p>
+
       <h1>WEAR YOUR<br>IDENTITY.</h1>
+
       <p class="hero-description">
         Style is personal. Make every outfit a statement.
         Discover clothing, footwear and accessories designed for you.
       </p>
-      <a href="#collections" class="shop-button">EXPLORE COLLECTION</a>
+
+      <a href="#collections" class="shop-button">
+        EXPLORE COLLECTION
+      </a>
     </div>
   </section>
 
@@ -35,25 +41,29 @@
     <h2>SHOP BY CATEGORY</h2>
 
     <div class="category-grid">
-      <div class="category-card">
+      <%= link_to products_path(category: "Men"), class: "category-card" do %>
         <h3>MEN</h3>
         <p>Everyday essentials and modern style.</p>
-      </div>
+        <span>EXPLORE COLLECTION →</span>
+      <% end %>
 
-      <div class="category-card">
+      <%= link_to products_path(category: "Women"), class: "category-card" do %>
         <h3>WOMEN</h3>
         <p>Confidence in every detail.</p>
-      </div>
+        <span>EXPLORE COLLECTION →</span>
+      <% end %>
 
-      <div class="category-card">
+      <%= link_to products_path(category: "Footwear"), class: "category-card" do %>
         <h3>FOOTWEAR</h3>
         <p>Step into your identity.</p>
-      </div>
+        <span>EXPLORE COLLECTION →</span>
+      <% end %>
 
-      <div class="category-card">
+      <%= link_to products_path(category: "Accessories"), class: "category-card" do %>
         <h3>ACCESSORIES</h3>
         <p>Complete your look.</p>
-      </div>
+        <span>EXPLORE COLLECTION →</span>
+      <% end %>
     </div>
   </section>
 
@@ -61,6 +71,8 @@
     <p class="eyebrow">DHILLON LABEL EDIT</p>
     <h2>STYLE THAT SPEAKS.</h2>
     <p>Discover your next favourite look.</p>
+
+    <%= link_to "SHOP NOW", products_path, class: "shop-button" %>
   </section>
 </main>
 
