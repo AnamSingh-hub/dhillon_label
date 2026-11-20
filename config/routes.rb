@@ -1,4 +1,9 @@
 Rails.application.routes.draw do
+  resource :cart, only: [:show], controller: "cart" do
+  post "add/:product_id", action: :add, as: :add
+  patch "update/:product_id", action: :update, as: :update
+  delete "remove/:product_id", action: :remove, as: :remove
+end
   devise_for :users
 
   resources :products, only: [:index, :show]
