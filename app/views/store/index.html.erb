@@ -1,2 +1,71 @@
-<h1>Store#index</h1>
-<p>Find me in app/views/store/index.html.erb</p>
+
+<header class="site-header">
+  <div class="logo">DHILLON LABEL<span>.</span></div>
+
+  <nav>
+    <%= link_to "HOME", root_path %>
+    <a href="#collections">COLLECTIONS</a>
+    <a href="#featured">SHOP</a>
+
+    <% if user_signed_in? %>
+      <%= link_to "MY ACCOUNT", edit_user_registration_path %>
+      <%= button_to "LOG OUT", destroy_user_session_path, method: :delete %>
+    <% else %>
+      <%= link_to "LOGIN", new_user_session_path %>
+      <%= link_to "SIGN UP", new_user_registration_path %>
+    <% end %>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">THE NEW COLLECTION · 2026</p>
+      <h1>WEAR YOUR<br>IDENTITY.</h1>
+      <p class="hero-description">
+        Style is personal. Make every outfit a statement.
+        Discover clothing, footwear and accessories designed for you.
+      </p>
+      <a href="#collections" class="shop-button">EXPLORE COLLECTION</a>
+    </div>
+  </section>
+
+  <section id="collections" class="collections">
+    <p class="eyebrow">FIND YOUR STYLE</p>
+    <h2>SHOP BY CATEGORY</h2>
+
+    <div class="category-grid">
+      <div class="category-card">
+        <h3>MEN</h3>
+        <p>Everyday essentials and modern style.</p>
+      </div>
+
+      <div class="category-card">
+        <h3>WOMEN</h3>
+        <p>Confidence in every detail.</p>
+      </div>
+
+      <div class="category-card">
+        <h3>FOOTWEAR</h3>
+        <p>Step into your identity.</p>
+      </div>
+
+      <div class="category-card">
+        <h3>ACCESSORIES</h3>
+        <p>Complete your look.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="featured" class="featured">
+    <p class="eyebrow">DHILLON LABEL EDIT</p>
+    <h2>STYLE THAT SPEAKS.</h2>
+    <p>Discover your next favourite look.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <h2>DHILLON LABEL.</h2>
+  <p>WEAR YOUR IDENTITY.</p>
+  <p>© 2026 DHILLON LABEL. ALL RIGHTS RESERVED.</p>
+</footer>
