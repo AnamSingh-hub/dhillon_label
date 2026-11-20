@@ -44,12 +44,16 @@
     </div>
 
     <div class="cart-summary">
-      <h2>ORDER SUMMARY</h2>
-      <p>
-        Subtotal:
-        $<%= number_with_precision(@total, precision: 2) %>
-      </p>
-      <p>Shipping calculated at checkout.</p>
-    </div>
+  <h2>ORDER SUMMARY</h2>
+  <p>
+    Subtotal:
+    $<%= number_with_precision(@total, precision: 2) %>
+  </p>
+  <p>Shipping calculated at checkout.</p>
+
+  <%= link_to "PROCEED TO CHECKOUT",
+      new_checkout_path,
+      class: "product-button" %>
+</div>
   <% end %>
 </div>

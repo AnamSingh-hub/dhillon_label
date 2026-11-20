@@ -1,0 +1,43 @@
+<div class="container">
+  <h1>CHECKOUT</h1>
+  <p>Complete your shipping information to place your order.</p>
+
+  <%= form_with model: @order, url: checkout_path, method: :post do |f| %>
+    <div>
+      <%= f.label :full_name, "Full Name" %>
+      <%= f.text_field :full_name, required: true %>
+    </div>
+
+    <div>
+      <%= f.label :email %>
+      <%= f.email_field :email, required: true %>
+    </div>
+
+    <div>
+      <%= f.label :phone %>
+      <%= f.telephone_field :phone, required: true %>
+    </div>
+
+    <div>
+      <%= f.label :shipping_address, "Shipping Address" %>
+      <%= f.text_area :shipping_address, required: true %>
+    </div>
+
+    <div>
+      <%= f.label :city %>
+      <%= f.text_field :city, required: true %>
+    </div>
+
+    <div>
+      <%= f.label :province %>
+      <%= f.text_field :province, required: true %>
+    </div>
+
+    <div>
+      <%= f.label :postal_code %>
+      <%= f.text_field :postal_code, required: true %>
+    </div>
+
+    <%= f.submit "PLACE ORDER" %>
+  <% end %>
+</div>
