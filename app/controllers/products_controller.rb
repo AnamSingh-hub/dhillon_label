@@ -27,6 +27,8 @@ class ProductsController < ApplicationController
   end
 
   def show
-    @product = Product.find(params[:id])
-  end
+  @product = Product.find(params[:id])
+  @reviews = @product.reviews.includes(:user).order(created_at: :desc)
+  @review = current_user ? @product.reviews.find_by(user: current_user) || @product.reviews.new : @product.reviews.new
+end
 end

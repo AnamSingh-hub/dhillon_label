@@ -14,7 +14,6 @@
 
     <div class="product-detail-info">
       <p><%= @product.category.name.upcase %></p>
-
       <h1><%= @product.name %></h1>
 
       <p class="product-detail-price">
@@ -39,5 +38,50 @@
             class: "wishlist-button" %>
       <% end %>
     </div>
+  </div>
+
+  <div class="product-reviews">
+    <h2>CUSTOMER REVIEWS</h2>
+
+    <% if @reviews.any? %>
+      <% @reviews.each do |review| %>
+        <div class="review-card">
+          <h3><%= review.title %></h3>
+          <p><%= "★" * review.rating %><%= "☆" * (5 - review.rating) %></p>
+          <p><%= review.comment %></p>
+          <p>By <%= review.user.email %></p>
+
+          <% if user_signed_in? && review.user_id == current_user.id %>
+            <%= button_to "DELETE REVIEW",
+                product_review_path(@product, review),
+                method: :delete,
+                data: { turbo_confirm: "Delete your review?" } %>
+          <% end %>
+        </div>
+      <% end %>
+    <% else %>
+      <p>Be the first to review this product.</p>
+    <% end %>
+
+    <% if user_signed_in? && @review.persisted? %>
+      <p>You have already reviewed this product.</p>
+    <% elsif user_signed_in? %>
+      <h3>WRITE A REVIEW</h3>
+
+      <%= form_with model: [@product, @review] do |f| %>
+        <%= f.label :rating %>
+        <%= f.select :rating, (1..5).map { |n| ["#{n} stars", n] } %>
+
+        <%= f.label :title %>
+        <%= f.text_field :title, required: true %>
+
+        <%= f.label :comment %>
+        <%= f.text_area :comment %>
+
+        <%= f.submit "SUBMIT REVIEW" %>
+      <% end %>
+    <% else %>
+      <%= link_to "LOG IN TO WRITE A REVIEW", new_user_session_path %>
+    <% end %>
   </div>
 </div>

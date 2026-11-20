@@ -1,12 +1,17 @@
 
 Rails.application.routes.draw do
+  get "reviews/create"
+  get "reviews/update"
+  get "reviews/destroy"
   devise_for :users
 
   namespace :admin do
     resources :products
   end
 
-  resources :products, only: [:index, :show]
+  resources :products, only: [:index, :show] do
+  resources :reviews, only: [:create, :update, :destroy]
+end
   resources :orders, only: [:index, :show]
   resources :wishlist_items, only: [:index, :create, :destroy]
 
