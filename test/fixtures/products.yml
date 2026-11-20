@@ -1,0 +1,7 @@
+one:
+  category: one
+  name: Classic T-Shirt
+  description: A comfortable everyday shirt
+  price: 29.99
+  sku: DL-001
+  active: true
