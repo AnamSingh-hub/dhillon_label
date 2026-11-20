@@ -1,24 +1,67 @@
-# README
+# DHILLON LABEL — E-Commerce Store
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Project Description
+DHILLON LABEL is a fashion e-commerce web application built with Ruby on Rails. Customers can browse products, search the catalogue, add products to a shopping cart, create wishlists, place orders, view order history, and write product reviews.
 
-Things you may want to cover:
+Administrators can manage products through the admin section.
 
-* Ruby version
+## Technologies Used
+- Ruby on Rails 7.2
+- Ruby 3.3
+- PostgreSQL
+- HTML and CSS
+- JavaScript
+- Devise authentication
+- Git and GitHub
 
-* System dependencies
+## Features
+- Product catalogue and category filtering
+- Product search
+- Shopping cart
+- Customer registration and login
+- Wishlist
+- Checkout and order creation
+- Customer order history
+- Product reviews and ratings
+- Average product rating
+- Admin product management
 
-* Configuration
+## Installation
 
-* Database creation
+Clone the repository and enter the project directory.
 
-* Database initialization
+Install dependencies:
 
-* How to run the test suite
+```bash
+bundle install
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+Set up the database:
 
-* Deployment instructions
+```bash
+bin/rails db:create
+bin/rails db:migrate
+bin/rails db:seed
+```
 
-* ...
+## Run the Application
+
+```bash
+bin/rails server -p 3001 -b 0.0.0.0
+```
+
+Open:
+
+http://localhost:3001
+
+## Run Tests
+
+```bash
+bin/rails test
+```
+
+## Developer
+Anam Singh
+
+## Project
+DHILLON LABEL — Ruby on Rails E-Commerce Application
