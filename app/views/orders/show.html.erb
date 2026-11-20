@@ -1,0 +1,20 @@
+<div class="container">
+  <h1>ORDER DETAILS</h1>
+
+  <h2>Order #<%= @order.id %></h2>
+  <p>Status: <%= @order.status.capitalize %></p>
+  <p>Date: <%= @order.created_at.strftime("%B %d, %Y") %></p>
+
+  <h2>ITEMS</h2>
+
+  <% @order.order_items.each do |item| %>
+    <p>
+      <%= item.product.name %> × <%= item.quantity %>
+      — <%= number_to_currency(item.unit_price * item.quantity) %>
+    </p>
+  <% end %>
+
+  <h2>Total: <%= number_to_currency(@order.total) %></h2>
+
+  <%= link_to "BACK TO MY ORDERS", orders_path %>
+</div>
