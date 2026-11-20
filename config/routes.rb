@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   devise_for :users
 
   resources :products, only: [:index, :show]
+  resources :orders, only: [:index, :show]
   resources :wishlist_items, only: [:index, :create, :destroy]
 
   resource :cart, only: [:show], controller: "cart" do

@@ -1,0 +1,20 @@
+<div class="container">
+  <h1>MY ORDERS</h1>
+  <p>YOUR DHILLON LABEL PURCHASE HISTORY</p>
+
+  <% if @orders.empty? %>
+    <h2>No orders yet.</h2>
+    <%= link_to "START SHOPPING", products_path %>
+  <% else %>
+    <% @orders.each do |order| %>
+      <div class="order-card">
+        <h2>Order #<%= order.id %></h2>
+        <p>Date: <%= order.created_at.strftime("%B %d, %Y") %></p>
+        <p>Status: <%= order.status.capitalize %></p>
+        <p>Total: <%= number_to_currency(order.total) %></p>
+
+        <%= link_to "VIEW ORDER", order_path(order) %>
+      </div>
+    <% end %>
+  <% end %>
+</div>
