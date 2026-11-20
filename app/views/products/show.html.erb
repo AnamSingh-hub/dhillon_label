@@ -1,18 +1,20 @@
+
 <div class="product-details-page">
   <%= link_to "← BACK TO COLLECTION", products_path, class: "back-link" %>
 
   <div class="product-details">
     <div class="product-detail-image">
-  <% if @product.image_path.present? %>
-    <%= image_tag "/images/#{@product.image_path}",
-        alt: @product.name %>
-  <% else %>
-    DHILLON LABEL
-  <% end %>
-</div>
+      <% if @product.image_path.present? %>
+        <%= image_tag "/images/#{@product.image_path}",
+            alt: @product.name %>
+      <% else %>
+        DHILLON LABEL
+      <% end %>
+    </div>
 
     <div class="product-detail-info">
       <p><%= @product.category.name.upcase %></p>
+
       <h1><%= @product.name %></h1>
 
       <p class="product-detail-price">
@@ -22,9 +24,20 @@
       <p><%= @product.description %></p>
 
       <%= button_to "ADD TO CART",
-    add_cart_path(@product.id),
-    method: :post,
-    class: "product-button" %>
+          add_cart_path(@product.id),
+          method: :post,
+          class: "product-button" %>
+
+      <% if user_signed_in? %>
+        <%= button_to "ADD TO WISHLIST",
+            wishlist_items_path(product_id: @product.id),
+            method: :post,
+            class: "wishlist-button" %>
+      <% else %>
+        <%= link_to "LOG IN TO SAVE TO WISHLIST",
+            new_user_session_path,
+            class: "wishlist-button" %>
+      <% end %>
     </div>
   </div>
 </div>

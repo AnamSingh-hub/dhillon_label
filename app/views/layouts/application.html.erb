@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
   <head>
@@ -13,19 +14,21 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
+
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-  <% if notice %>
-    <p class="notice"><%= notice %></p>
-  <% end %>
+    <% if notice %>
+      <p class="notice"><%= notice %></p>
+    <% end %>
 
-  <% if alert %>
-    <p class="alert"><%= alert %></p>
-  <% end %>
+    <% if alert %>
+      <p class="alert"><%= alert %></p>
+    <% end %>
 
-  <%= yield %>
-</body>
+    <%= yield %>
+  </body>
 </html>
+

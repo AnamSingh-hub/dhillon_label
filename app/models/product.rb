@@ -1,5 +1,6 @@
 class Product < ApplicationRecord
   belongs_to :category
+  has_many :wishlist_items, dependent: :destroy
 
   validates :name, presence: true
   validates :price, numericality: { greater_than: 0 }
