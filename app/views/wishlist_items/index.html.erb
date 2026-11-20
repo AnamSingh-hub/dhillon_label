@@ -1,0 +1,31 @@
+<section class="wishlist-page">
+  <div class="section-heading">
+    <p>YOUR PERSONAL COLLECTION</p>
+    <h1>MY WISHLIST</h1>
+  </div>
+
+  <% if @wishlist_items.any? %>
+    <div class="product-grid">
+      <% @wishlist_items.each do |item| %>
+        <div class="product-card">
+          <%= link_to product_path(item.product) do %>
+            <%= image_tag "/images/#{item.product.image_path}", alt: item.product.name %>
+            <h3><%= item.product.name %></h3>
+          <% end %>
+
+          <p>$<%= number_with_precision(item.product.price, precision: 2) %></p>
+
+          <%= button_to "REMOVE FROM WISHLIST",
+              wishlist_item_path(item),
+              method: :delete %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="empty-wishlist">
+      <h2>Your wishlist is empty.</h2>
+      <p>Discover pieces that reflect your identity.</p>
+      <%= link_to "EXPLORE COLLECTION", products_path %>
+    </div>
+  <% end %>
+</section>

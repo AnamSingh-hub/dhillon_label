@@ -477,3 +477,53 @@ html {
 .product-search input[type="submit"]:hover {
   background: #444;
 }
+/* WISHLIST BUTTON */
+.wishlist-button {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  background: #fff;
+  color: #111;
+  border: 1px solid #111;
+  text-align: center;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.wishlist-button:hover {
+  background: #111;
+  color: #fff;
+}
+/* CLICKABLE CATEGORY CARDS */
+.category-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-decoration: none;
+  color: #111;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.category-card h3 {
+  color: #111;
+}
+
+.category-card p {
+  color: #333;
+}
+
+.category-card span {
+  margin-top: 18px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: bold;
+  color: #111;
+}
+
+.category-card:hover {
+  background: #bdbdbd;
+}
