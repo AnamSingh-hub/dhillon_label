@@ -1,0 +1,55 @@
+
+<div class="cart-page">
+  <div class="cart-heading">
+    <p>DHILLON LABEL / YOUR SELECTION</p>
+    <h1>SHOPPING CART</h1>
+  </div>
+
+  <% if @cart_items.empty? %>
+    <div class="empty-cart">
+      <h2>Your cart is empty.</h2>
+      <p>Discover something you love.</p>
+      <%= link_to "EXPLORE COLLECTION", products_path,
+          class: "product-button" %>
+    </div>
+  <% else %>
+    <div class="cart-items">
+      <% @cart_items.each do |item| %>
+        <% product = item[:product] %>
+
+        <div class="cart-item">
+          <%= image_tag "/images/#{product.image_path}",
+              alt: product.name,
+              class: "cart-product-image" if product.image_path.present? %>
+
+          <div class="cart-item-info">
+            <h3><%= product.name %></h3>
+            <p><%= product.category.name %></p>
+            <p>$<%= number_with_precision(product.price, precision: 2) %></p>
+
+            <%= form_with url: update_cart_path(product.id),
+                method: :patch do |form| %>
+              <%= form.number_field :quantity,
+                  value: item[:quantity],
+                  min: 1 %>
+              <%= form.submit "UPDATE" %>
+            <% end %>
+
+            <%= button_to "REMOVE",
+                remove_cart_path(product.id),
+                method: :delete %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="cart-summary">
+      <h2>ORDER SUMMARY</h2>
+      <p>
+        Subtotal:
+        $<%= number_with_precision(@total, precision: 2) %>
+      </p>
+      <p>Shipping calculated at checkout.</p>
+    </div>
+  <% end %>
+</div>

@@ -381,3 +381,64 @@ html {
   object-fit: cover;
   display: block;
 }
+/* SHOPPING CART */
+
+.cart-page {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 25px;
+}
+
+.cart-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.cart-heading h1 {
+  font-size: 40px;
+  letter-spacing: 5px;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 25px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #ddd;
+}
+
+.cart-product-image {
+  width: 180px;
+  height: 200px;
+  object-fit: cover;
+}
+
+.cart-item-info h3 {
+  margin-top: 0;
+}
+
+.cart-item-info form {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.cart-item-info input[type="number"] {
+  width: 65px;
+  padding: 8px;
+}
+
+.cart-summary {
+  margin: 40px 0;
+  text-align: right;
+}

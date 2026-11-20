@@ -21,9 +21,10 @@
 
       <p><%= @product.description %></p>
 
-      <button class="product-button" disabled>
-        ADD TO CART — COMING SOON
-      </button>
+      <%= button_to "ADD TO CART",
+    add_cart_path(@product.id),
+    method: :post,
+    class: "product-button" %>
     </div>
   </div>
 </div>
