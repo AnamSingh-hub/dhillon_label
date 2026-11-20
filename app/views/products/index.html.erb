@@ -1,0 +1,44 @@
+
+<div class="products-page">
+  <div class="products-heading">
+    <p>DHILLON LABEL / COLLECTION</p>
+    <h1>OUR COLLECTION</h1>
+    <p>Discover pieces that define your identity.</p>
+  </div>
+
+  <div class="category-filters">
+    <%= link_to "ALL", products_path, class: "category-link" %>
+
+    <% @categories.each do |category| %>
+      <%= link_to category.name,
+          products_path(category_id: category.id),
+          class: "category-link" %>
+    <% end %>
+  </div>
+
+  <div class="products-grid">
+    <% @products.each do |product| %>
+      <div class="product-card">
+        <div class="product-image-placeholder">
+          <% if product.image_path.present? %>
+            <%= image_tag "/images/#{product.image_path}",
+                alt: product.name %>
+          <% else %>
+            DHILLON LABEL
+          <% end %>
+        </div>
+
+        <h3><%= product.name %></h3>
+        <p><%= product.category.name %></p>
+        <p>$<%= number_with_precision(product.price, precision: 2) %></p>
+
+        <%= link_to "VIEW PRODUCT", product_path(product),
+            class: "product-button" %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if @products.empty? %>
+    <p class="empty-products">No products available yet.</p>
+  <% end %>
+</div>

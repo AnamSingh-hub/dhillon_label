@@ -1,0 +1,29 @@
+<div class="product-details-page">
+  <%= link_to "← BACK TO COLLECTION", products_path, class: "back-link" %>
+
+  <div class="product-details">
+    <div class="product-detail-image">
+  <% if @product.image_path.present? %>
+    <%= image_tag "/images/#{@product.image_path}",
+        alt: @product.name %>
+  <% else %>
+    DHILLON LABEL
+  <% end %>
+</div>
+
+    <div class="product-detail-info">
+      <p><%= @product.category.name.upcase %></p>
+      <h1><%= @product.name %></h1>
+
+      <p class="product-detail-price">
+        $<%= number_with_precision(@product.price, precision: 2) %>
+      </p>
+
+      <p><%= @product.description %></p>
+
+      <button class="product-button" disabled>
+        ADD TO CART — COMING SOON
+      </button>
+    </div>
+  </div>
+</div>
