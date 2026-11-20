@@ -42,6 +42,12 @@
 
   <div class="product-reviews">
     <h2>CUSTOMER REVIEWS</h2>
+    <% if @average_rating.present? %>
+  <p>
+    Average rating:
+    <strong><%= number_with_precision(@average_rating, precision: 1) %> / 5 ★</strong>
+  </p>
+<% end %>
 
     <% if @reviews.any? %>
       <% @reviews.each do |review| %>
