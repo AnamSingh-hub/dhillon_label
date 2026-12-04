@@ -21,12 +21,17 @@ class ProductsController < ApplicationController
         term: search_term
       )
     end
+
+    @products = @products.order(:id).page(params[:page]).per(12)
   end
 
   def show
     @product = Product.find(params[:id])
     @reviews = @product.reviews.includes(:user).order(created_at: :desc)
     @average_rating = @reviews.average(:rating)
-    @review = current_user ? @product.reviews.find_by(user: current_user) || @product.reviews.new : @product.reviews.new
+
+    @review = current_user ?
+      @product.reviews.find_by(user: current_user) || @product.reviews.new :
+      @product.reviews.new
   end
 end

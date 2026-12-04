@@ -6,26 +6,33 @@
     <p>Discover pieces that define your identity.</p>
   </div>
 
-<div class="product-search">
-  <%= form_with url: products_path, method: :get, local: true do |form| %>
-    <%= form.text_field :search,
-        value: params[:search],
-        placeholder: "SEARCH THE COLLECTION..." %>
+  <!-- Product Search -->
+  <div class="product-search">
+    <%= form_with url: products_path, method: :get, local: true do |form| %>
+      <%= form.text_field :search,
+          value: params[:search],
+          placeholder: "SEARCH THE COLLECTION..." %>
 
-    <%= form.submit "SEARCH" %>
-  <% end %>
-</div>
+      <%= form.hidden_field :category_id, value: params[:category_id] if params[:category_id].present? %>
 
+      <%= form.submit "SEARCH" %>
+    <% end %>
+  </div>
+
+  <!-- Category Filters -->
   <div class="category-filters">
-    <%= link_to "ALL", products_path, class: "category-link" %>
+    <%= link_to "ALL",
+        products_path(search: params[:search]),
+        class: "category-link" %>
 
     <% @categories.each do |category| %>
       <%= link_to category.name,
-          products_path(category_id: category.id),
+          products_path(category_id: category.id, search: params[:search]),
           class: "category-link" %>
     <% end %>
   </div>
 
+  <!-- Products Grid -->
   <div class="products-grid">
     <% @products.each do |product| %>
       <div class="product-card">
@@ -39,16 +46,31 @@
         </div>
 
         <h3><%= product.name %></h3>
-        <p><%= product.category.name %></p>
-        <p>$<%= number_with_precision(product.price, precision: 2) %></p>
 
-        <%= link_to "VIEW PRODUCT", product_path(product),
+        <p><%= product.category.name %></p>
+
+        <p>
+          $<%= number_with_precision(product.price, precision: 2) %>
+        </p>
+
+        <%= link_to "VIEW PRODUCT",
+            product_path(product),
             class: "product-button" %>
       </div>
     <% end %>
   </div>
 
+  <!-- Empty Products Message -->
   <% if @products.empty? %>
-    <p class="empty-products">No products available yet.</p>
+    <p class="empty-products">
+      No products available yet.
+    </p>
+  <% end %>
+
+  <!-- Pagination -->
+  <% if @products.total_pages > 1 %>
+    <div class="pagination-container">
+      <%= paginate @products, params: request.query_parameters %>
+    </div>
   <% end %>
 </div>
