@@ -1,23 +1,4 @@
 
-<header class="site-header">
-  <div class="logo">DHILLON LABEL<span>.</span></div>
-
-  <nav>
-    <%= link_to "HOME", root_path %>
-    <a href="#collections">COLLECTIONS</a>
-    <%= link_to "SHOP", products_path %>
-
-    <% if user_signed_in? %>
-      <%= link_to "MY ACCOUNT", edit_user_registration_path %>
-      <%= link_to "WISHLIST", wishlist_items_path %>
-      <%= button_to "LOG OUT", destroy_user_session_path, method: :delete %>
-    <% else %>
-      <%= link_to "LOGIN", new_user_session_path %>
-      <%= link_to "SIGN UP", new_user_registration_path %>
-    <% end %>
-  </nav>
-</header>
-
 <main>
   <section class="hero">
     <div class="hero-content">
