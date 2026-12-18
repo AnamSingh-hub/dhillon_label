@@ -49,56 +49,44 @@
     <% end %>
   </div>
 
-  <!-- Product Grid -->
+    <!-- Product Grid -->
   <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4 my-4">
     <% @products.each do |product| %>
       <div class="col">
-  <div class="product-card">
+        <div class="product-card">
+          <div class="product-image-placeholder">
+            <% if product.image.attached? %>
+              <%= image_tag product.image.variant(:thumb),
+                  alt: product.name, class: "product-image" %>
+            <% elsif product.image_path.present? %>
+              <%= image_tag(
+                product.image_path.start_with?("http") ? product.image_path : "/images/#{product.image_path}",
+                alt: product.name, class: "product-image"
+              ) %>
+            <% else %>
+              DHILLON LABEL
+            <% end %>
+          </div>
 
-       <div class="product-image-placeholder">
-  <% if product.image.attached? %>
-    <%= image_tag product.image.variant(:thumb),
-        alt: product.name,
-        class: "product-image" %>
-  <% elsif product.image_path.present? %>
-    <%= image_tag(
-      product.image_path.start_with?("http") ? product.image_path : "/images/#{product.image_path}",
-      alt: product.name,
-      class: "product-image"
-    ) %>
-  <% else %>
-    DHILLON LABEL
-  <% end %>
-</div>
+          <h3><%= product.name %></h3>
+          <p><%= product.category.name %></p>
+          <p>$<%= number_with_precision(product.price, precision: 2) %></p>
 
-        <h3><%= product.name %></h3>
-
-        <p><%= product.category.name %></p>
-
-        <p>
-          $<%= number_with_precision(product.price, precision: 2) %>
-        </p>
-
-        <%= link_to "VIEW PRODUCT",
-            product_path(product),
-            class: "product-button" %>
-
+          <%= link_to "VIEW PRODUCT", product_path(product), class: "product-button" %>
         </div>
-</div>
+      </div>
     <% end %>
+  </div>
 
   <!-- Empty Results -->
   <% if @products.empty? %>
-    <p class="empty-products">
-      No products available yet.
-    </p>
+    <p class="empty-products">No products available yet.</p>
   <% end %>
 
   <!-- Pagination -->
   <% if @products.total_pages > 1 %>
     <div class="pagination-container">
-      <%= paginate @products,
-          params: request.query_parameters %>
+      <%= paginate @products, params: request.query_parameters %>
     </div>
   <% end %>
 </div>

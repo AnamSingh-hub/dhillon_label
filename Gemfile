@@ -66,3 +66,5 @@ gem "stripe", "~> 21.1"
 gem "dotenv-rails", "~> 3.2", groups: [ :development, :test ]
 
 gem "faker", "~> 3.8"
+
+gem "dartsass-rails"

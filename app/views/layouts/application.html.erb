@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
   <head>
@@ -7,14 +6,14 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
     <%= yield :head %>
 
     <link rel="manifest" href="/manifest.json">
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
@@ -23,25 +22,25 @@
     <header class="site-header">
       <%= link_to "DHILLON LABEL.", root_path, class: "brand" %>
 
-      <nav>
-        <%= link_to "HOME", root_path %>
-<%= link_to "SHOP", products_path %>
-<%= link_to "ABOUT", about_path %>
+      <nav class="navbar navbar-expand-lg">
+        <%= link_to "HOME", root_path, class: "nav-link" %>
+        <%= link_to "SHOP", products_path, class: "nav-link" %>
+        <%= link_to "ABOUT", about_path, class: "nav-link" %>
 
         <% if user_signed_in? %>
-          <%= link_to "MY ORDERS", orders_path %>
-          <%= link_to "MY ACCOUNT", edit_user_registration_path %>
-          <%= link_to "WISHLIST", wishlist_items_path %>
+          <%= link_to "MY ORDERS", orders_path, class: "nav-link" %>
+          <%= link_to "MY ACCOUNT", edit_user_registration_path, class: "nav-link" %>
+          <%= link_to "WISHLIST", wishlist_items_path, class: "nav-link" %>
 
           <% if current_user.admin? %>
-            <%= link_to "ADMIN", admin_products_path %>
+            <%= link_to "ADMIN", admin_products_path, class: "nav-link" %>
           <% end %>
 
           <%= link_to "LOG OUT", destroy_user_session_path,
-              data: { turbo_method: :delete } %>
+              class: "nav-link", data: { turbo_method: :delete } %>
         <% else %>
-          <%= link_to "LOG IN", new_user_session_path %>
-          <%= link_to "REGISTER", new_user_registration_path %>
+          <%= link_to "LOG IN", new_user_session_path, class: "nav-link" %>
+          <%= link_to "REGISTER", new_user_registration_path, class: "nav-link" %>
         <% end %>
       </nav>
     </header>
@@ -52,6 +51,22 @@
 
     <% if alert %>
       <p class="alert"><%= alert %></p>
+    <% end %>
+
+    <% unless controller_name == "home" && action_name == "index" %>
+      <nav aria-label="breadcrumb" class="container my-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><%= link_to "Home", root_path %></li>
+          <% if controller_name == "products" %>
+            <li class="breadcrumb-item"><%= link_to "Shop", products_path %></li>
+            <% if action_name == "show" %>
+              <li class="breadcrumb-item active" aria-current="page"><%= @product.name %></li>
+            <% end %>
+          <% else %>
+            <li class="breadcrumb-item active" aria-current="page"><%= controller_name.titleize %></li>
+          <% end %>
+        </ol>
+      </nav>
     <% end %>
 
     <%= yield %>
