@@ -1,0 +1,33 @@
+<div class="container my-5">
+  <h1>Manage Customer Orders</h1>
+
+  <% if @orders.any? %>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td>#<%= order.id %></td>
+            <td><%= order.full_name %></td>
+            <td><%= order.created_at.strftime("%b %d, %Y") %></td>
+            <td><%= number_to_currency(order.total) %></td>
+            <td><%= order.status.humanize %></td>
+            <td><%= link_to "View Order", admin_order_path(order), class: "btn btn-dark btn-sm" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No orders found.</p>
+  <% end %>
+</div>

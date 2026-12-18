@@ -40,7 +40,7 @@ class CheckoutControllerTest < ActionDispatch::IntegrationTest
               phone: "2045551234",
               shipping_address: "123 Main Street",
               city: "Winnipeg",
-              province: "Manitoba",
+              province_id: provinces(:manitoba).id,
               postal_code: "R3B 1A1"
             }
           }

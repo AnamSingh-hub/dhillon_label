@@ -1,9 +1,22 @@
 require "stripe"
-	class CheckoutController < ApplicationController
+
+class CheckoutController < ApplicationController
   before_action :authenticate_user!
 
   def new
-    @order = current_user.orders.new
+    @provinces = Province.order(:name)
+
+    @order = current_user.orders.new(
+      full_name: [current_user.first_name, current_user.last_name].compact.join(" "),
+      email: current_user.email,
+      phone: current_user.phone,
+      shipping_address: current_user.address_line,
+      city: current_user.city,
+      province: current_user.province,
+      province_id: current_user.province_id,
+      postal_code: current_user.postal_code
+    )
+
     @cart_items = session[:cart] || {}
 
     if @cart_items.empty? && params[:payment_cancelled].blank?
@@ -24,7 +37,11 @@ require "stripe"
       return
     end
 
+    @provinces = Province.order(:name)
     @order = current_user.orders.new(order_params)
+
+    selected_province = Province.find(@order.province_id)
+    @order.province = selected_province.name
 
     ActiveRecord::Base.transaction do
       @order.save!
@@ -45,6 +62,15 @@ require "stripe"
       end
 
       @order.calculate_totals!
+
+      current_user.update!(
+        address_line: @order.shipping_address,
+        city: @order.city,
+        province: selected_province.name,
+        province_id: selected_province.id,
+        postal_code: @order.postal_code,
+        phone: @order.phone
+      )
     end
 
     stripe_session = Stripe::Checkout::Session.create(
@@ -57,7 +83,7 @@ require "stripe"
               currency: "cad",
               product_data: {
                 name: "Dhillon Label Order ##{@order.id}",
-                description: "Order subtotal plus 12% GST/PST"
+                description: "Order subtotal and applicable GST, PST or HST"
               },
               unit_amount: (@order.total * 100).round
             },
@@ -73,16 +99,13 @@ require "stripe"
       }
     )
 
-    @order.update!(
-      stripe_checkout_session_id: stripe_session.id
-    )
+    @order.update!(stripe_checkout_session_id: stripe_session.id)
 
-    # Keep the cart until payment is confirmed.
     redirect_to stripe_session.url, allow_other_host: true
 
   rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotFound
     @cart_items = session[:cart] || {}
-    flash.now[:alert] = "We couldn't create your order. Please check your details and cart."
+    flash.now[:alert] = "We couldn't create your order. Please check your details and province."
     render :new, status: :unprocessable_entity
 
   rescue Stripe::StripeError => e
@@ -126,7 +149,7 @@ require "stripe"
       :phone,
       :shipping_address,
       :city,
-      :province,
+      :province_id,
       :postal_code
     )
   end

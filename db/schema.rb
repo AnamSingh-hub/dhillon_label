@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_15_133256) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_18_144912) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -77,6 +77,14 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_15_133256) do
     t.decimal "tax_amount", precision: 10, scale: 2, default: "0.0", null: false
     t.string "stripe_checkout_session_id"
     t.datetime "paid_at"
+    t.bigint "province_id"
+    t.decimal "gst_rate", precision: 7, scale: 4, default: "0.0"
+    t.decimal "pst_rate", precision: 7, scale: 4, default: "0.0"
+    t.decimal "hst_rate", precision: 7, scale: 4, default: "0.0"
+    t.decimal "gst_amount", precision: 10, scale: 2, default: "0.0"
+    t.decimal "pst_amount", precision: 10, scale: 2, default: "0.0"
+    t.decimal "hst_amount", precision: 10, scale: 2, default: "0.0"
+    t.index ["province_id"], name: "index_orders_on_province_id"
     t.index ["user_id"], name: "index_orders_on_user_id"
   end
 
@@ -94,6 +102,17 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_15_133256) do
     t.index ["sku"], name: "index_products_on_sku", unique: true
   end
 
+  create_table "provinces", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "code", null: false
+    t.decimal "gst_rate", precision: 7, scale: 4, default: "0.0"
+    t.decimal "pst_rate", precision: 7, scale: 4, default: "0.0"
+    t.decimal "hst_rate", precision: 7, scale: 4, default: "0.0"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_provinces_on_code", unique: true
+  end
+
   create_table "reviews", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "product_id", null: false
@@ -104,6 +123,15 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_15_133256) do
     t.datetime "updated_at", null: false
     t.index ["product_id"], name: "index_reviews_on_product_id"
     t.index ["user_id"], name: "index_reviews_on_user_id"
+  end
+
+  create_table "site_pages", force: :cascade do |t|
+    t.string "slug", null: false
+    t.string "title", null: false
+    t.text "content", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_site_pages_on_slug", unique: true
   end
 
   create_table "users", force: :cascade do |t|
@@ -118,7 +146,13 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_15_133256) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "admin", default: false, null: false
+    t.string "address_line"
+    t.string "city"
+    t.string "province"
+    t.string "postal_code"
+    t.bigint "province_id"
     t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["province_id"], name: "index_users_on_province_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
@@ -136,10 +170,12 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_15_133256) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "order_items", "orders"
   add_foreign_key "order_items", "products"
+  add_foreign_key "orders", "provinces"
   add_foreign_key "orders", "users"
   add_foreign_key "products", "categories"
   add_foreign_key "reviews", "products"
   add_foreign_key "reviews", "users"
+  add_foreign_key "users", "provinces"
   add_foreign_key "wishlist_items", "products"
   add_foreign_key "wishlist_items", "users"
 end

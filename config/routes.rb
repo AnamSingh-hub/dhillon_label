@@ -6,8 +6,9 @@ Rails.application.routes.draw do
   devise_for :users
 
   namespace :admin do
-    resources :products
-  end
+  resources :products
+  resources :orders, only: [:index, :show, :update]
+end
 
   resources :products, only: [:index, :show] do
     resources :reviews, only: [:create, :update, :destroy]

@@ -8,6 +8,42 @@
     <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
   </div>
 
+  <div class="field">
+    <p><%= f.label :first_name %></p>
+    <p><%= f.text_field :first_name %></p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :last_name %></p>
+    <p><%= f.text_field :last_name %></p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :phone %></p>
+    <p><%= f.telephone_field :phone %></p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :address_line, "Street Address" %></p>
+    <p><%= f.text_field :address_line %></p>
+  </div>
+
+  <div class="field">
+    <p><%= f.label :city %></p>
+    <p><%= f.text_field :city %></p>
+  </div>
+
+ <div class="field">
+  <p><%= f.label :province_id, "Province / Territory" %></p>
+  <p><%= f.collection_select :province_id, Province.order(:name), :id, :name,
+      { prompt: "Select your province" } %></p>
+</div>
+
+  <div class="field">
+    <p><%= f.label :postal_code %></p>
+    <p><%= f.text_field :postal_code %></p>
+  </div>
+
   <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
     <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
   <% end %>
