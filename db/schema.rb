@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_18_144912) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_18_150507) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -78,9 +78,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_18_144912) do
     t.string "stripe_checkout_session_id"
     t.datetime "paid_at"
     t.bigint "province_id"
-    t.decimal "gst_rate", precision: 7, scale: 4, default: "0.0"
-    t.decimal "pst_rate", precision: 7, scale: 4, default: "0.0"
-    t.decimal "hst_rate", precision: 7, scale: 4, default: "0.0"
+    t.decimal "gst_rate", precision: 8, scale: 5, default: "0.0"
+    t.decimal "pst_rate", precision: 8, scale: 5, default: "0.0"
+    t.decimal "hst_rate", precision: 8, scale: 5, default: "0.0"
     t.decimal "gst_amount", precision: 10, scale: 2, default: "0.0"
     t.decimal "pst_amount", precision: 10, scale: 2, default: "0.0"
     t.decimal "hst_amount", precision: 10, scale: 2, default: "0.0"
@@ -105,9 +105,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_18_144912) do
   create_table "provinces", force: :cascade do |t|
     t.string "name", null: false
     t.string "code", null: false
-    t.decimal "gst_rate", precision: 7, scale: 4, default: "0.0"
-    t.decimal "pst_rate", precision: 7, scale: 4, default: "0.0"
-    t.decimal "hst_rate", precision: 7, scale: 4, default: "0.0"
+    t.decimal "gst_rate", precision: 8, scale: 5, default: "0.0"
+    t.decimal "pst_rate", precision: 8, scale: 5, default: "0.0"
+    t.decimal "hst_rate", precision: 8, scale: 5, default: "0.0"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["code"], name: "index_provinces_on_code", unique: true

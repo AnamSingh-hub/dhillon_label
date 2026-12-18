@@ -2,15 +2,15 @@
 <div class="product-details-page">
   <%= link_to "← BACK TO COLLECTION", products_path, class: "back-link" %>
 
+  
   <div class="product-detail-image">
-  <% if @product.image_path.present? %>
+  <% if @product.image.attached? %>
+    <%= image_tag @product.image.variant(:medium), class: "product-image" %>
+  <% elsif @product.image_path.present? %>
     <%= image_tag(
       @product.image_path.start_with?("http") ? @product.image_path : "/images/#{@product.image_path}",
-      alt: @product.name,
       class: "product-image"
     ) %>
-  <% else %>
-    DHILLON LABEL
   <% end %>
 </div>
 

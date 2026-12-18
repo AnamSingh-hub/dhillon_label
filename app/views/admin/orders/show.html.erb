@@ -37,10 +37,16 @@
 
   <%= form_with model: [:admin, @order], method: :patch do |form| %>
     <%= form.select :status,
-        options_for_select(
-          [["Pending", "pending"], ["Paid", "paid"], ["Processing", "processing"], ["Shipped", "shipped"], ["Delivered", "delivered"], ["Cancelled", "cancelled"]],
-          @order.status
-        ),
+       options_for_select(
+  [
+    ["Pending", "pending"],
+    ["Processing", "processing"],
+    ["Shipped", "shipped"],
+    ["Delivered", "delivered"],
+    ["Cancelled", "cancelled"]
+  ],
+  @order.status
+),
         {},
         class: "form-select mb-3" %>
 

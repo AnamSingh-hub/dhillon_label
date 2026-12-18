@@ -8,6 +8,6 @@ class CreateWishlistItems < ActiveRecord::Migration[7.2]
       t.timestamps
     end
 
-    add_index :wishlist_items, [:user_id, :product_id], unique: true
+    add_index :wishlist_items, [ :user_id, :product_id ], unique: true
   end
 end

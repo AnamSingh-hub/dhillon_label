@@ -7,7 +7,7 @@ class CheckoutController < ApplicationController
     @provinces = Province.order(:name)
 
     @order = current_user.orders.new(
-      full_name: [current_user.first_name, current_user.last_name].compact.join(" "),
+      full_name: [ current_user.first_name, current_user.last_name ].compact.join(" "),
       email: current_user.email,
       phone: current_user.phone,
       shipping_address: current_user.address_line,
@@ -76,7 +76,7 @@ class CheckoutController < ApplicationController
     stripe_session = Stripe::Checkout::Session.create(
       {
         mode: "payment",
-        payment_method_types: ["card"],
+        payment_method_types: [ "card" ],
         line_items: [
           {
             price_data: {

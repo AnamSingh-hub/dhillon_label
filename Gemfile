@@ -63,6 +63,6 @@ gem "kaminari", "~> 1.3"
 
 gem "stripe", "~> 21.1"
 
-gem "dotenv-rails", "~> 3.2", groups: [:development, :test]
+gem "dotenv-rails", "~> 3.2", groups: [ :development, :test ]
 
 gem "faker", "~> 3.8"

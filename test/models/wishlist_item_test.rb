@@ -30,4 +30,3 @@ class WishlistItemTest < ActiveSupport::TestCase
     assert_equal products(:one), wishlist_items(:one).product
   end
 end
-

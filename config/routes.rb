@@ -7,23 +7,23 @@ Rails.application.routes.draw do
 
   namespace :admin do
   resources :products
-  resources :orders, only: [:index, :show, :update]
+  resources :orders, only: [ :index, :show, :update ]
 end
 
-  resources :products, only: [:index, :show] do
-    resources :reviews, only: [:create, :update, :destroy]
+  resources :products, only: [ :index, :show ] do
+    resources :reviews, only: [ :create, :update, :destroy ]
   end
 
-  resources :orders, only: [:index, :show]
-  resources :wishlist_items, only: [:index, :create, :destroy]
+  resources :orders, only: [ :index, :show ]
+  resources :wishlist_items, only: [ :index, :create, :destroy ]
 
-  resource :cart, only: [:show], controller: "cart" do
+  resource :cart, only: [ :show ], controller: "cart" do
     post "add/:product_id", action: :add, as: :add
     patch "update/:product_id", action: :update, as: :update
     delete "remove/:product_id", action: :remove, as: :remove
   end
 
-  resource :checkout, only: [:new, :create, :show], controller: "checkout"
+  resource :checkout, only: [ :new, :create, :show ], controller: "checkout"
 
   # Stripe payment webhook
   post "webhooks/stripe", to: "webhooks/stripe#create"

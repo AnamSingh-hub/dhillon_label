@@ -1,7 +1,7 @@
 class ReviewsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_product
-  before_action :set_review, only: [:update, :destroy]
+  before_action :set_review, only: [ :update, :destroy ]
 
   def create
     @review = @product.reviews.new(review_params)

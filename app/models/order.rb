@@ -27,9 +27,9 @@ class Order < ApplicationRecord
     self.pst_rate = selected_province.pst_rate
     self.hst_rate = selected_province.hst_rate
 
-    self.gst_amount = (subtotal * gst_rate / 100).round(2)
-    self.pst_amount = (subtotal * pst_rate / 100).round(2)
-    self.hst_amount = (subtotal * hst_rate / 100).round(2)
+    self.gst_amount = (subtotal * gst_rate).round(2)
+self.pst_amount = (subtotal * pst_rate).round(2)
+self.hst_amount = (subtotal * hst_rate).round(2)
 
     self.tax_amount = gst_amount + pst_amount + hst_amount
     self.total = subtotal + tax_amount
