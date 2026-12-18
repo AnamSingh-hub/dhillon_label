@@ -1,19 +1,37 @@
-<div class="container">
-  <h1>ORDER CONFIRMED</h1>
-  <p>Thank you for shopping with DHILLON LABEL.</p>
+<div class="container checkout-confirmation">
+  <h1>DHILLON LABEL</h1>
 
-  <h2>Order #<%= @order.id %></h2>
-  <p>Status: <%= @order.status.capitalize %></p>
-  <p>Total: <%= number_to_currency(@order.total) %></p>
-
-  <h3>Items</h3>
-
-  <% @order.order_items.each do |item| %>
-    <p>
-      <%= item.product.name %> × <%= item.quantity %>
-      — <%= number_to_currency(item.unit_price * item.quantity) %>
-    </p>
+  <% if @order.status == "paid" %>
+    <h2>PAYMENT SUCCESSFUL</h2>
+    <p>Thank you for your purchase. Your payment has been confirmed.</p>
+    <badge color="success">Paid</badge>
+  <% else %>
+    <h2>ORDER RECEIVED</h2>
+    <p>Your order has been created, but payment is not yet confirmed.</p>
+    <p>You will see the status update once Stripe confirms your payment.</p>
+    <badge color="warning">Payment Pending</badge>
   <% end %>
 
-  <%= link_to "CONTINUE SHOPPING", products_path %>
+  <h3>Order #<%= @order.id %></h3>
+  <p>Order Status: <%= @order.status.capitalize %></p>
+
+  <h3>Order Summary</h3>
+
+  <% @order.order_items.each do |item| %>
+    <div class="order-summary-item">
+      <p>
+        <%= item.product.name %> × <%= item.quantity %>
+        — <%= number_to_currency(item.unit_price * item.quantity) %>
+      </p>
+    </div>
+  <% end %>
+
+  <hr>
+
+  <p>Subtotal: <%= number_to_currency(@order.subtotal) %></p>
+  <p>GST + PST (12%): <%= number_to_currency(@order.tax_amount) %></p>
+
+  <h3>Total: <%= number_to_currency(@order.total) %></h3>
+
+  <%= link_to "CONTINUE SHOPPING", products_path, class: "btn" %>
 </div>

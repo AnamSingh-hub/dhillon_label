@@ -2,18 +2,24 @@
 <div class="product-details-page">
   <%= link_to "← BACK TO COLLECTION", products_path, class: "back-link" %>
 
-  <div class="product-details">
-    <div class="product-detail-image">
-      <% if @product.image_path.present? %>
-        <%= image_tag "/images/#{@product.image_path}",
-            alt: @product.name %>
-      <% else %>
-        DHILLON LABEL
-      <% end %>
-    </div>
+  <div class="product-detail-image">
+  <% if @product.image_path.present? %>
+    <%= image_tag(
+      @product.image_path.start_with?("http") ? @product.image_path : "/images/#{@product.image_path}",
+      alt: @product.name,
+      class: "product-image"
+    ) %>
+  <% else %>
+    DHILLON LABEL
+  <% end %>
+</div>
 
     <div class="product-detail-info">
-      <p><%= @product.category.name.upcase %></p>
+      <p>
+  <%= link_to @product.category.name.upcase,
+      products_path(category_id: @product.category.id),
+      class: "category-link" %>
+</p>
       <h1><%= @product.name %></h1>
 
       <p class="product-detail-price">

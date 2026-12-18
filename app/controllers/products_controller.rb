@@ -1,4 +1,3 @@
-
 class ProductsController < ApplicationController
   def index
     @products = Product.includes(:category).where(active: true)
@@ -22,7 +21,16 @@ class ProductsController < ApplicationController
       )
     end
 
-    @products = @products.order(:id).page(params[:page]).per(12)
+    case params[:filter]
+    when "new_arrivals"
+      @products = @products.order(created_at: :desc)
+    when "recently_updated"
+      @products = @products.order(updated_at: :desc)
+    else
+      @products = @products.order(:id)
+    end
+
+    @products = @products.page(params[:page]).per(12)
   end
 
   def show

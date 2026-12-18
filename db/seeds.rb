@@ -1,4 +1,9 @@
 
+# --------------------------------------------------
+# DHILLON LABEL - DATABASE SEEDS
+# --------------------------------------------------
+
+# Create store categories
 categories = {
   "Men" => "Modern essentials for men.",
   "Women" => "Contemporary styles for women.",
@@ -11,6 +16,10 @@ categories.each do |name, description|
     category.description = description
   end
 end
+
+# --------------------------------------------------
+# DHILLON LABEL - ORIGINAL SAMPLE PRODUCTS
+# --------------------------------------------------
 
 products = [
   {
@@ -81,3 +90,134 @@ products.each do |attributes|
 end
 
 puts "DHILLON LABEL sample products created successfully!"
+
+# --------------------------------------------------
+# IMPORT FASHION PRODUCTS FROM DUMMYJSON
+# Source: https://dummyjson.com/docs/products
+# --------------------------------------------------
+
+dummyjson_file = Rails.root.join("db/data/dummyjson_products.json")
+
+if File.exist?(dummyjson_file)
+  dummyjson_data = JSON.parse(File.read(dummyjson_file))
+
+      category_mapping = {
+    "mens-shirts" => "Men",
+    "mens-watches" => "Men",
+    "mens-shoes" => "Footwear",
+    "womens-shoes" => "Footwear",
+    "womens-bags" => "Women",
+    "womens-dresses" => "Women",
+    "womens-jewellery" => "Women",
+    "womens-watches" => "Women",
+    "tops" => "Women",
+    "fragrances" => "Accessories",
+    "sunglasses" => "Accessories",
+    "sports-accessories" => "Accessories",
+    "beauty" => "Accessories",
+    "skin-care" => "Accessories",
+    "mobile-accessories" => "Accessories"
+  }
+
+  fashion_categories = category_mapping.keys
+
+
+  imported_products = dummyjson_data["products"].select do |item|
+    fashion_categories.include?(item["category"])
+  end
+
+  imported_products.each do |item|
+    store_category_name = category_mapping[item["category"]]
+    store_category = Category.find_by!(name: store_category_name)
+
+    product = Product.find_or_initialize_by(
+      sku: "DUMMYJSON-#{item['id']}"
+    )
+
+    product.assign_attributes(
+      name: item["title"],
+      description: item["description"],
+      price: item["price"],
+      category: store_category,
+      image_path: item["thumbnail"],
+      active: true
+    )
+
+    product.save!
+  end
+
+  puts "DummyJSON fashion products imported: #{imported_products.length}"
+else
+  puts "DummyJSON dataset not found at db/data/dummyjson_products.json"
+  puts "Skipping external product import."
+end
+
+# --------------------------------------------------
+# FAKER - THIRD DATA SOURCE
+# --------------------------------------------------
+
+Faker::Config.random = Random.new(2026)
+
+# Create 35 demo customers
+35.times do |index|
+  email = "demo.customer.#{index + 1}@dhillonlabel.com"
+
+  user = User.find_or_initialize_by(email: email)
+
+
+  if user.new_record?
+    user.assign_attributes(
+      first_name: Faker::Name.first_name,
+      last_name: Faker::Name.last_name,
+      phone: Faker::PhoneNumber.cell_phone,
+      password: "DhillonDemo2026!",
+      admin: false
+    )
+    user.save!
+  end
+end
+
+# Create 30 product reviews
+demo_users = User.where("email LIKE ?", "demo.customer.%@dhillonlabel.com").order(:email)
+demo_products = Product.order(:id).limit(50)
+
+30.times do |index|
+  user = demo_users[index]
+  product = demo_products[index]
+
+  review = Review.find_or_initialize_by(
+    user: user,
+    product: product
+  )
+
+  review.assign_attributes(
+    rating: (index % 5) + 1,
+    title: Faker::Lorem.words(number: 3).join(" ").titleize,
+    comment: Faker::Lorem.paragraph(sentence_count: 2)
+  )
+
+  review.save!
+end
+
+# Create 20 wishlist entries
+20.times do |index|
+  user = demo_users[index]
+  product = demo_products[index + 30]
+
+  WishlistItem.find_or_create_by!(
+    user: user,
+    product: product
+  )
+end
+
+puts "Faker customers created: #{demo_users.count}"
+puts "Faker reviews created: #{Review.count}"
+puts "Faker wishlist entries created: #{WishlistItem.count}"
+
+# --------------------------------------------------
+# SEED SUMMARY
+# --------------------------------------------------
+
+puts "DHILLON LABEL seeding completed!"
+puts "Total categories: #{Category.count}"
+puts "Total products: #{Product.count}"

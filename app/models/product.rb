@@ -8,4 +8,5 @@ class Product < ApplicationRecord
   validates :name, presence: true
   validates :price, numericality: { greater_than: 0 }
   validates :sku, presence: true, uniqueness: true
+  has_one_attached :image
 end

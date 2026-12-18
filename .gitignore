@@ -33,3 +33,16 @@
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
+
+# Local backups and temporary files
+*.zip
+*.backup
+*.bak
+*.patch
+
+# Windows metadata files
+*:Zone.Identifier
+
+# Temporary accidental files
+/t --count HEAD
+/tatus

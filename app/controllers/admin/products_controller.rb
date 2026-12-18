@@ -49,9 +49,9 @@ class Admin::ProductsController < ApplicationController
   end
 
   def product_params
-    params.require(:product).permit(
-      :name, :description, :price, :sku,
-      :category_id, :image_path, :active
-    )
-  end
+  params.require(:product).permit(
+    :name, :description, :price, :sku,
+    :category_id, :image_path, :active, :image
+  )
+end
 end
