@@ -58,9 +58,9 @@ The application also includes an administrator area for managing products.
 
 ## 4. Database Design
 
-The application uses PostgreSQL to store its data.
+The DHILLON LABEL application uses PostgreSQL to store and manage its data.
 
-Main database tables:
+### Main Database Tables
 
 - Users
 - Categories
@@ -70,15 +70,32 @@ Main database tables:
 - Wishlist Items
 - Reviews
 
+### Dataset Sources
+
+The project uses data from the following sources:
+
+1. **Sample Data:** Original sample fashion products created for the application.
+2. **DummyJSON:** Fashion product information imported from a local JSON dataset.
+3. **Faker:** Generated sample customer accounts, product reviews and wishlist records for testing.
+
 ### Database Relationships
 
-- A user can have multiple orders.
-- An order belongs to a user.
-- An order can contain multiple order items.
-- Each order item belongs to a product.
-- A product belongs to a category.
-- Users can save products through wishlist items.
-- Users can submit reviews for products.
+- One category can have many products.
+- One user can have many orders.
+- One order can have many order items.
+- One product can appear in many order items.
+- Users can save multiple products through wishlist items.
+- Users can write reviews for products.
+
+### Database Diagram
+
+The Entity Relationship Diagram (ERD) is available here:
+
+`docs/dhillon_label_erd.png`
+
+### Database Technology
+
+PostgreSQL is used as the relational database. Ruby on Rails Active Record manages database tables, relationships and validations.
 
 ## 5. Project Structure
 
@@ -223,6 +240,13 @@ The following sequence can be used to demonstrate the application:
 13. Demonstrate model validations.
 14. Show Git branches and commit history.
 15. Run the automated test suite.
+
+cd ~/dhillon_label
+git rev-list --count HEAD
+git branch -a
+git log --oneline --graph --all
+git remote -v
+
 
 ## 10. Conclusion
 
